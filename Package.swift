@@ -12,11 +12,17 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Money", targets: ["Money"])
+        .library(name: "Money", targets: ["Money"]),
+        .library(name: "Money JSON", targets: ["Money JSON"]),
+    ],
+    traits: [
+        .trait(name: "JSON", description: "Money JSON, which codes Money as JSON and takes json")
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/coder", branch: "main"),
         .package(url: "https://github.com/rule-codes/decimal", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-4217", branch: "main"),
+        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: [.trait(name: "ISO_4217", condition: .when(traits: ["JSON"]))]),
         .package(url: "https://github.com/rule-codes/order", branch: "main"),
     ],
     targets: [
@@ -28,6 +34,29 @@ let package = Package(
                 .product(name: "Order", package: "order"),
             ],
             path: "Sources/Money"
+        ),
+        .target(
+            name: "Money JSON",
+            dependencies: [
+                .target(name: "Money"),
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["JSON"])),
+                .product(name: "Decimal", package: "decimal", condition: .when(traits: ["JSON"])),
+                .product(name: "ISO 4217", package: "iso-4217", condition: .when(traits: ["JSON"])),
+                .product(name: "JSON", package: "json", condition: .when(traits: ["JSON"])),
+                .product(name: "JSON ISO 4217", package: "json", condition: .when(traits: ["JSON"])),
+            ],
+            path: "Sources/Money JSON"
+        ),
+        .testTarget(
+            name: "Money JSON Tests",
+            dependencies: [
+                .target(name: "Money"),
+                .target(name: "Money JSON"),
+                .product(name: "Decimal", package: "decimal", condition: .when(traits: ["JSON"])),
+                .product(name: "ISO 4217", package: "iso-4217", condition: .when(traits: ["JSON"])),
+                .product(name: "JSON", package: "json", condition: .when(traits: ["JSON"])),
+            ],
+            path: "Tests/Money JSON Tests"
         ),
         .testTarget(
             name: "Money Tests",
