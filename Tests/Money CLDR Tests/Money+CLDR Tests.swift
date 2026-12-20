@@ -1,0 +1,40 @@
+#if CLDR
+    import Decimal
+    import IETF_BCP_47
+    import ISO_4217
+    import Money
+    import Money_CLDR
+    import Testing
+
+    enum `Money+CLDR Tests` {}
+
+    extension `Money+CLDR Tests` {
+        @Suite
+        struct Test {
+
+            func money(_ text: String, _ currency: ISO.`4217`.Code) throws -> Money {
+                try Money(amount: Decimal.Format128.text([UInt8](text.utf8)), currency: currency)
+            }
+
+            @Test
+            func `an amount shows in the locale's currency pattern in Dutch`() throws {
+                #expect(try money("1234", .eur).formatted(in: .nl) == "€\u{A0}1.234")
+                #expect(try money("1234.50", .eur).formatted(in: .nl) == "€\u{A0}1.234,50")
+                #expect(try money("-1234.50", .eur).formatted(in: .nl) == "€\u{A0}-1.234,50")
+                #expect(try money("1234.50", .usd).formatted(in: .nl) == "US$\u{A0}1.234,50")
+            }
+
+            @Test
+            func `an amount shows in the locale's currency pattern in English`() throws {
+                #expect(try money("1234", .eur).formatted(in: .en) == "€1,234")
+                #expect(try money("1234.50", .eur).formatted(in: .en) == "€1,234.50")
+                #expect(try money("1234.50", .usd).formatted(in: .en) == "$1,234.50")
+            }
+
+            @Test
+            func `a currency without minor units shows no fraction`() throws {
+                #expect(try money("1234", .jpy).formatted(in: .en) == "¥1,234")
+            }
+        }
+    }
+#endif
