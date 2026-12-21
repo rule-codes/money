@@ -47,7 +47,6 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["CLDR"])),
                 .product(name: "Decimal", package: "decimal", condition: .when(traits: ["CLDR"])),
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47", condition: .when(traits: ["CLDR"])),
-                .product(name: "ISO 4217", package: "iso-4217", condition: .when(traits: ["CLDR"])),
                 .product(name: "Unicode CLDR", package: "unicode-cldr", condition: .when(traits: ["CLDR"])),
             ],
             path: "Sources/Money CLDR"
