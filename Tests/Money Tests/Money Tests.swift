@@ -15,6 +15,20 @@ extension `Money Tests` {
         }
 
         @Test
+        func `an integer of minor units is the currency's amount and back`() throws {
+            let euros = try #require(Money(minorUnits: -1900, currency: .eur))
+            #expect(euros == (try Money(amount: -19, currency: .eur)))
+            #expect(euros.minorUnits == -1900)
+            #expect(Money(minorUnits: 500, currency: .jpy)?.amount == 500)
+        }
+
+        @Test
+        func `an amount finer than the minor unit has no integer`() throws {
+            let price = try Money(amount: amount("0.005"), currency: .eur)
+            #expect(price.minorUnits == nil)
+        }
+
+        @Test
         func `money holds its amount and currency`() throws {
             let price = try Money(amount: amount("1349.50"), currency: .eur)
             #expect(price.amount == (try amount("1349.50")))

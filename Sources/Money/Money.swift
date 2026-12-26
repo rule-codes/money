@@ -37,3 +37,21 @@ extension Money {
         return try Money(amount: outcome.value, currency: currency)
     }
 }
+
+extension Money {
+
+    public init?(minorUnits: Int64, currency: ISO.`4217`.Code) {
+        guard let digits = currency.entry?.minorUnits else { return nil }
+        let amount = Decimal.Format128(sign: .plus, exponent: -digits, significand: Decimal.Format128(minorUnits))
+        do throws(Money.Error) {
+            try self.init(amount: amount, currency: currency)
+        } catch {
+            return nil
+        }
+    }
+
+    public var minorUnits: Int64? {
+        guard let digits = currency.entry?.minorUnits else { return nil }
+        return Int64(exactly: Decimal.Format128(sign: .plus, exponent: digits, significand: amount))
+    }
+}
