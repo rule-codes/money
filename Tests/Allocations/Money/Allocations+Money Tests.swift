@@ -20,6 +20,14 @@
         }
 
         @Test
+        func `Money.minorUnits reads the integer of minor units`() {
+            Self.record("Money.minorUnits", expected: 0) {
+                guard let price = Self.price else { return }
+                Benchmark.consume(price.minorUnits)
+            }
+        }
+
+        @Test
         func `Money.compare(_:) compares two amounts`() {
             Self.record("Money.compare(_:)", expected: 0) {
                 guard let price = Self.price else { return }
