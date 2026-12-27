@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/Money CLDR/Money.swift Money.formatted unrun",
+    "digest": "40dde1184b817c6d",
+    "claim": "unreachable",
+    "reason": "text is amount.text.render with notation: .plain, and Money.init(amount:currency:) in Money.swift lets only finite amounts in, so text is an optional sign, digits without a leading zero and an optional fraction. Unicode.CLDR.Number.Decimal reads every such text. Its initializer throws for other texts, so the compiler asks for the catch.",
+    "writer": 9929
+  }
+]

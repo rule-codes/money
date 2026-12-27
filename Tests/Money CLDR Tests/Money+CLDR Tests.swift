@@ -42,6 +42,13 @@
                 #expect(try money("1234.567", .eur).formatted(in: .en) == "€1,234.57")
                 #expect(try money("0.01", .eur).formatted(in: .en) == "€0.01")
             }
+
+            @Test
+            func `the largest and the smallest amount show in the locale's pattern too`() throws {
+                #expect(try money("-0", .eur).formatted(in: .en).contains("€"))
+                #expect(try money("1E-6176", .eur).formatted(in: .en).contains("€"))
+                #expect(try money("1E6111", .eur).formatted(in: .en).prefix(24) == "€1,000,000,000,000,000,0")
+            }
         }
     }
 #endif
