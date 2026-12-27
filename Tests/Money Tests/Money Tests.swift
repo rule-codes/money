@@ -103,5 +103,21 @@ extension `Money Tests` {
                 try large.adding(cent)
             }
         }
+
+        @Test
+        func `a currency without a minor unit has no integer of them`() throws {
+            #expect(Money(minorUnits: 1, currency: .xau) == nil)
+            #expect(try Money(amount: 1, currency: .xau).minorUnits == nil)
+        }
+
+        @Test
+        func `every integer of minor units comes back`() throws {
+            for value in [Int64.min, -1, 0, 1, Int64.max] {
+                for currency in [ISO.`4217`.Code.eur, .jpy, .bhd, .clf] {
+                    #expect(Money(minorUnits: value, currency: currency)?.minorUnits == value)
+                }
+            }
+            #expect(try Money(amount: amount("1E30"), currency: .eur).minorUnits == nil)
+        }
     }
 }

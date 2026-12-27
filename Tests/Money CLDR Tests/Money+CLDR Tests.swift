@@ -35,6 +35,13 @@
             func `a currency without minor units shows no fraction`() throws {
                 #expect(try money("1234", .jpy).formatted(in: .en) == "¥1,234")
             }
+
+            @Test
+            func `an amount shows as many decimals as its currency has minor units`() throws {
+                #expect(try money("1234.5", .bhd).formatted(in: .en) == "BHD\u{A0}1,234.500")
+                #expect(try money("1234.567", .eur).formatted(in: .en) == "€1,234.57")
+                #expect(try money("0.01", .eur).formatted(in: .en) == "€0.01")
+            }
         }
     }
 #endif

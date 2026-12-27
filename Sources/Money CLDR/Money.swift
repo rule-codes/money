@@ -18,9 +18,9 @@
                 return text + " " + currency.value
             }
             var format = Unicode.CLDR.Number.Format.currency
-            if let units = currency.entry?.minorUnits {
-                format.minimumFractionDigits = Cardinal(UInt(units))
-                format.maximumFractionDigits = Cardinal(UInt(units))
+            if let units = currency.entry?.minorUnits.flatMap(UInt.init(exactly:)) {
+                format.minimumFractionDigits = Cardinal(units)
+                format.maximumFractionDigits = Cardinal(units)
                 format.trailingZeros = .stripIfInteger
             }
             return value.formatted(currency: currency, format, in: tag)

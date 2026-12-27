@@ -6,8 +6,7 @@
     import Testing
 
     extension Allocations {
-        // SAFETY: built once and never mutated; the tests only read it.
-        nonisolated(unsafe) static let price: Money? = {
+        static let price: Money? = {
             do { return try Money(amount: Decimal.Format128.text([UInt8]("1349.50".utf8)), currency: .eur) } catch { return nil }
         }()
 
