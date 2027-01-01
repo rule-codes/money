@@ -17,13 +17,11 @@
                     amount: Decimal.Format128.text([UInt8]("1349.50".utf8)),
                     currency: .eur
                 )
-                var bytes: [UInt8] = []
-                try Money.coder.serialize(price, into: &bytes)
+                let bytes: [Byte] = try Money.coder.serialize(price)
                 #expect(String(decoding: bytes, as: UTF8.self) == #"{"amount":"1349.50","currency":"EUR"}"#)
                 let read = try Money(jsonString: #"{"amount":"1349.50","currency":"EUR"}"#)
                 #expect(read == price)
-                var again: [UInt8] = []
-                try Money.coder.serialize(read, into: &again)
+                let again: [Byte] = try Money.coder.serialize(read)
                 #expect(again == bytes)
             }
 
